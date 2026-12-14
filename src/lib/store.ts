@@ -107,3 +107,6 @@ export const useStore = create<S>((set, get) => ({
   },
   finishIntro: () => set({ introDone: true }),
 }))
+
+// acesso pelo console em desenvolvimento (usado também para gerar as imagens do README)
+if (import.meta.env.DEV && typeof window !== 'undefined') (window as unknown as { __store: typeof useStore }).__store = useStore
